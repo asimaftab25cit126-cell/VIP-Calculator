@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dinner Split</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f6f2;--card:#ffffff;--ink:#12231e;--mut:#5f7169;--line:#e1e9e3;--soft:#eef4ef;--em:#0e5a47;--em2:#14795f;--gold:#f4b942;--goldink:#3a2800;--pos:#12805e;--neg:#d4503a;--herotx:#f2faf6;--shadow:0 1px 2px rgba(18,35,30,.05),0 8px 24px rgba(18,35,30,.07);
+--c0:#e8664f;--c1:#e9a826;--c2:#2f9c82;--c3:#5b72d6;
+--hf:"Fraunces",Georgia,"Times New Roman",serif;--bf:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1714;--card:#14241f;--ink:#e9f4ee;--mut:#95aaa1;--line:#24372f;--soft:#1a2e27;--em:#0b3f33;--em2:#14795f;--pos:#4fd1a5;--neg:#ff8d78;--shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1714;--card:#14241f;--ink:#e9f4ee;--mut:#95aaa1;--line:#24372f;--soft:#1a2e27;--em:#0b3f33;--em2:#14795f;--pos:#4fd1a5;--neg:#ff8d78;--shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:640px;margin:auto;padding:0 16px 48px}
+.hero{position:relative;overflow:hidden;color:var(--herotx);margin:0 -16px 20px;padding:30px 24px 30px;border-radius:0 0 34px 34px;background:radial-gradient(circle at 88% 18%,rgba(244,185,66,.28) 0,rgba(244,185,66,0) 38%),linear-gradient(160deg,var(--em2),var(--em) 62%)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.14);pointer-events:none}
+.hero::before{width:230px;height:230px;right:-70px;top:-60px}
+.hero::after{width:150px;height:150px;right:-30px;top:-20px}
+.brand{font-family:var(--hf);font-weight:600;font-size:17px;opacity:.9;margin:0 0 20px;letter-spacing:.01em}
+.hero .label{margin:0;font-size:14px;opacity:.8}
+.hero .big{font-family:var(--hf);font-weight:800;font-size:54px;line-height:1.05;margin:4px 0 6px;letter-spacing:-.02em}
+.hero .sub{margin:0;font-size:15px;opacity:.85}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+h2{font-family:var(--hf);font-weight:600;font-size:20px;line-height:1.2;margin:0 0 4px}
+.lead{margin:0 0 14px;color:var(--mut);font-size:14.5px}
+.step{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+.step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--goldink);display:grid;place-items:center;font-family:var(--hf);font-size:16px;margin-top:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--soft);border:1.5px solid var(--line);font-weight:600;cursor:pointer;user-select:none;transition:background .15s,border-color .15s}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;font-weight:700}
+.chip:has(input:checked){background:var(--em);border-color:var(--em);color:#fff}
+.chip:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+input[type=text],input[type=number],input[type=date]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);font:inherit}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.amt{display:flex;align-items:center;gap:12px;margin-top:10px}
+.amt span{flex:1;font-weight:500}
+.amt input{width:140px;text-align:right;font-weight:600}
+.sumbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.sumbox div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.sumbox span{display:block;color:var(--mut);font-size:13px}
+.sumbox strong{font-family:var(--hf);font-size:25px;line-height:1.2}
+.sumbox small{color:var(--mut);font-size:13px;font-family:var(--bf);font-weight:500}
+button.main{width:100%;border:0;border-radius:16px;padding:15px;background:var(--gold);color:var(--goldink);font:700 17px var(--bf);cursor:pointer;transition:transform .1s}
+button.main:active{transform:scale(.98)}
+.person{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.person:first-of-type{border-top:0}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--hf);font-weight:800;font-size:18px}
+.pn{flex:1;min-width:0}
+.pn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn small{color:var(--mut);font-size:13px}
+.bar{height:6px;border-radius:6px;background:var(--soft);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.net{text-align:right;font-family:var(--hf);font-weight:800;font-size:23px;line-height:1.1;white-space:nowrap}
+.net small{display:block;font-family:var(--bf);font-weight:500;font-size:12px;color:var(--mut)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.pos-bg{background:var(--pos)}.neg-bg{background:var(--neg)}
+.pay{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:8px;font-weight:500}
+.pay .arrow{color:var(--mut)}
+.pay strong{margin-left:auto;font-family:var(--hf);font-size:18px}
+.empty{color:var(--mut);margin:6px 0 0;font-size:14.5px}
+.day{padding:13px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.day:first-of-type{border-top:0}
+.day div{flex:1}
+.day strong{font-family:var(--hf);font-size:17px}
+.day small{display:block;color:var(--mut);font-size:13.5px}
+.x{flex:none;border:1.5px solid var(--line);background:transparent;color:var(--mut);border-radius:10px;padding:5px 11px;cursor:pointer;font:inherit;font-size:13px}
+details summary{cursor:pointer;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<p class="brand">Dinner Split</p>
+<p class="label">Total spent on dinners</p>
+<div class="big" id="grand">Rs 0</div>
+<p class="sub" id="days">No dinners saved yet</p>
+</header>
+
+<section class="card">
+<div class="step"><b>1</b><div><h2>Who brought dinner today?</h2><p class="lead">Select everyone who paid, then enter what each spent.</p></div></div>
+<input type="date" id="date" aria-label="Date">
+<div class="chips" id="payers"></div>
+<div id="amts"></div>
+</section>
+
+<section class="card">
+<div class="step"><b>2</b><div><h2>Who ate?</h2><p class="lead">Untick anyone who skipped dinner today.</p></div></div>
+<div class="chips" id="who"></div>
+<div class="sumbox">
+<div><span>Today’s bill</span><strong id="ptotal">Rs 0</strong></div>
+<div><span>Each person’s share</span><strong id="pshare">Rs 0</strong></div>
+</div>
+<button class="main" id="add">Save dinner</button>
+</section>
+
+<section class="card">
+<h2>Balances</h2>
+<p class="lead">Based on everything saved so far.</p>
+<div id="sum"></div>
+</section>
+
+<section class="card">
+<h2>Settle up</h2>
+<p class="lead">The fewest payments that clear every balance.</p>
+<div id="settle"></div>
+</section>
+
+<section class="card">
+<h2>History</h2>
+<div id="log"></div>
+</section>
+
+<section class="card">
+<details><summary>Edit names</summary>
+<div class="grid" id="names" style="margin-top:12px"></div>
+</details>
+</section>
+</div>
+
+<script>
+var names=["Anas","Mudasir Hassan","Aftab Asim","Alyan Ahmad"],entries=[];
+var COL=["var(--c0)","var(--c1)","var(--c2)","var(--c3)"];
+try{var s=JSON.parse(localStorage.getItem("khana")||"null");if(s){names=s.names||names;entries=s.entries||[]}}catch(e){}
+function save(){try{localStorage.setItem("khana",JSON.stringify({names:names,entries:entries}))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function ini(n){return (n||"?").trim().charAt(0).toUpperCase()}
+function nm(i){return names[i]&&names[i].trim()?names[i]:"Person "+(i+1)}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fdate(d){var p=(d||"").split("-");return p.length===3?(+p[2])+" "+MON[+p[1]-1]+" "+p[0]:d}
+$("date").value=new Date().toISOString().slice(0,10);
+var payer=[false,false,false,false],amt=["","","",""],present=[true,true,true,true];
+
+function chip(box,i,checked,onchg){
+  var l=document.createElement("label");l.className="chip";
+  var c=document.createElement("input");c.type="checkbox";c.checked=checked;c.onchange=function(){onchg(c.checked)};
+  var d=document.createElement("span");d.className="dot";d.style.background=COL[i];d.textContent=ini(names[i]);
+  l.appendChild(c);l.appendChild(d);l.appendChild(document.createTextNode(nm(i)));box.appendChild(l);
+}
+function drawNames(){
+  $("names").innerHTML="";
+  names.forEach(function(n,i){
+    var inp=document.createElement("input");inp.type="text";inp.value=n;inp.setAttribute("aria-label","Name "+(i+1));
+    inp.oninput=function(){names[i]=inp.value;save();drawPayers();drawWho();render()};
+    $("names").appendChild(inp);
+  });
+}
+function drawPayers(){
+  $("payers").innerHTML="";$("amts").innerHTML="";
+  names.forEach(function(n,i){
+    chip($("payers"),i,payer[i],function(v){payer[i]=v;drawPayers();preview()});
+    if(payer[i]){
+      var r=document.createElement("div");r.className="amt";
+      var t=document.createElement("span");t.textContent="How much did "+nm(i)+" spend?";
+      var x=document.createElement("input");x.type="number";x.placeholder="Rs";x.inputMode="decimal";x.value=amt[i];
+      x.oninput=function(){amt[i]=x.value;preview()};
+      r.appendChild(t);r.appendChild(x);$("amts").appendChild(r);
+    }
+  });
+}
+function drawWho(){
+  $("who").innerHTML="";
+  names.forEach(function(n,i){chip($("who"),i,present[i],function(v){present[i]=v;preview()})});
+}
+function paidArr(){return amt.map(function(a,i){return payer[i]?(parseFloat(a)||0):0})}
+function preview(){
+  var t=paidArr().reduce(function(a,b){return a+b},0),k=present.filter(Boolean).length;
+  $("ptotal").textContent="Rs "+fmt(t);
+  $("pshare").innerHTML="Rs "+(k?fmt(t/k):0)+" <small>("+k+" people)</small>";
+}
+$("add").onclick=function(){
+  var pa=paidArr(),t=pa.reduce(function(a,b){return a+b},0),k=present.filter(Boolean).length;
+  if(!t||!k){alert("Please select who paid, enter the amounts, and select who ate.");return}
+  entries.unshift({d:$("date").value,pay:pa,p:present.slice()});
+  save();payer=[false,false,false,false];amt=["","","",""];
+  drawPayers();preview();render();
+};
+function tot(e){return e.pay?e.pay.reduce(function(a,b){return a+b},0):(e.t||0)}
+
+function render(){
+  var paid=[0,0,0,0],share=[0,0,0,0],grand=0;
+  entries.forEach(function(e){
+    var t=tot(e),k=e.p.filter(Boolean).length;grand+=t;
+    e.p.forEach(function(x,i){if(x)share[i]+=t/k;if(e.pay)paid[i]+=e.pay[i]||0});
+  });
+  $("grand").textContent="Rs "+fmt(grand);
+  $("days").textContent=entries.length?entries.length+(entries.length===1?" dinner":" dinners")+" saved":"No dinners saved yet";
+  var net=paid.map(function(p,i){return p-share[i]}),mx=Math.max(1,Math.max.apply(null,net.map(Math.abs)));
+  var h="";
+  names.forEach(function(n,i){
+    var d=net[i],ok=Math.round(d)>=0;
+    h+="<div class='person'><div class='av' style='background:"+COL[i]+"'>"+esc(ini(n))+"</div><div class='pn'><b>"+esc(nm(i))+"</b><small>Paid Rs "+fmt(paid[i])+" · Share Rs "+fmt(share[i])+"</small>"
+     +"<div class='bar'><i class='"+(ok?"pos-bg":"neg-bg")+"' style='width:"+Math.round(Math.abs(d)/mx*100)+"%'></i></div></div>"
+     +"<div class='net "+(ok?"pos":"neg")+"'>"+(ok?"+":"−")+fmt(Math.abs(d))+"<small>"+(ok?"gets back":"owes")+"</small></div></div>";
+  });
+  $("sum").innerHTML=h;
+  // settle up: greedy
+  var cr=[],db=[];
+  net.forEach(function(v,i){if(v>0.5)cr.push({i:i,v:v});else if(v<-0.5)db.push({i:i,v:-v})});
+  cr.sort(function(a,b){return b.v-a.v});db.sort(function(a,b){return b.v-a.v});
+  var st="",a=0,b=0;
+  while(a<db.length&&b<cr.length){
+    var m=Math.min(db[a].v,cr[b].v);
+    st+="<div class='pay'><span>"+esc(nm(db[a].i))+"</span><span class='arrow'>pays</span><span>"+esc(nm(cr[b].i))+"</span><strong>Rs "+fmt(m)+"</strong></div>";
+    db[a].v-=m;cr[b].v-=m;
+    if(db[a].v<0.5)a++;if(cr[b].v<0.5)b++;
+  }
+  $("settle").innerHTML=st||"<p class='empty'>"+(entries.length?"Everyone is square. Nobody owes anything.":"Save a dinner to see who owes whom.")+"</p>";
+  var l="";
+  entries.forEach(function(e,j){
+    var t=tot(e),k=e.p.filter(Boolean).length;
+    var who=e.pay?names.map(function(n,i){return e.pay[i]?esc(nm(i))+" paid Rs "+fmt(e.pay[i]):""}).filter(Boolean).join(", "):"";
+    l+="<div class='day'><div><strong>"+fdate(e.d)+"</strong> · Rs "+fmt(t)+"<small>"+who+"</small><small>"+k+" people · Rs "+fmt(t/k)+" each</small></div><button class='x' data-j='"+j+"' aria-label='Delete this dinner'>Delete</button></div>";
+  });
+  $("log").innerHTML=l||"<p class='empty'>Your saved dinners will show up here.</p>";
+  Array.prototype.forEach.call($("log").querySelectorAll("button"),function(b){
+    b.onclick=function(){entries.splice(+b.dataset.j,1);save();render()};
+  });
+}
+drawNames();drawPayers();drawWho();preview();render();
+</script>
+</body>
+</html>
